@@ -1,0 +1,9 @@
+# Netlify redirects
+# Route /join/{code} -> /join/index.html
+/join/*    /join/index.html    200
+
+# Route /category/{token} -> /category/index.html  
+/category/*    /category/index.html    200
+
+# Fallback
+/*    /index.html    200

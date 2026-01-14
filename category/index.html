@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bộ thẻ học - Flai</title>
+    
+    <!-- SEO & Social sharing -->
+    <meta name="description" content="Xem bộ thẻ học trên Flai - Ứng dụng học tập thông minh">
+    <meta property="og:title" content="Bộ thẻ học - Flai">
+    <meta property="og:description" content="Nhấn để xem bộ thẻ học trên ứng dụng Flai">
+    <meta property="og:type" content="website">
+    
+    <!-- App Links cho Android -->
+    <meta property="al:android:url" content="">
+    <meta property="al:android:package" content="com.example.flai">
+    <meta property="al:android:app_name" content="Flai">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border-radius: 20px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        h1 {
+            color: #1a1a2e;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .token-box {
+            background: #f0fdf4;
+            border: 2px dashed #38ef7d;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .token-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .token-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: #11998e;
+            font-family: monospace;
+            word-break: break-all;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 12px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(17, 153, 142, 0.4);
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(17, 153, 142, 0.6);
+        }
+        
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #eee;
+        }
+        
+        .loading {
+            display: none;
+            margin: 20px 0;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #11998e;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 12px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fallback {
+            display: none;
+        }
+        
+        .fallback.show {
+            display: block;
+        }
+        
+        .store-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .store-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: #000;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .store-btn:hover {
+            background: #333;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 24px 0;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #ddd;
+        }
+        
+        .divider::before {
+            margin-right: 16px;
+        }
+        
+        .divider::after {
+            margin-left: 16px;
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 20px 0;
+            padding: 16px;
+            background: #f9fafb;
+            border-radius: 12px;
+        }
+        
+        .feature {
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+        
+        .feature-text {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .info-box {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .info-box h3 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-box p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .copy-btn {
+            background: #11998e;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .copy-btn:hover {
+            background: #0d7d74;
+        }
+        
+        .copy-btn.copied {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">📚</div>
+        
+        <h1>Bộ thẻ học</h1>
+        <p class="subtitle">Ai đó đã chia sẻ bộ thẻ học với bạn!</p>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🃏</div>
+                <div class="feature-text">Flashcards</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-text">Quiz</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <div class="feature-text">Thống kê</div>
+            </div>
+        </div>
+        
+        <!-- Loading state -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Đang mở ứng dụng Flai...</p>
+        </div>
+        
+        <!-- Main actions -->
+        <div id="mainActions">
+            <button class="btn btn-primary" onclick="openApp()">
+                📱 Mở trong ứng dụng Flai
+            </button>
+        </div>
+        
+        <!-- Fallback if app not installed -->
+        <div class="fallback" id="fallback">
+            <div class="divider">Chưa có ứng dụng?</div>
+            
+            <div class="store-buttons">
+                <a href="https://play.google.com/store/apps/details?id=com.example.flai" class="store-btn" target="_blank">
+                    <span>▶</span> Google Play
+                </a>
+            </div>
+            
+            <div class="info-box">
+                <h3>📋 Mở thủ công</h3>
+                <p>Sau khi cài đặt ứng dụng, bạn có thể:</p>
+                <ol style="margin-top: 8px; padding-left: 20px; color: #666; font-size: 14px; line-height: 1.8;">
+                    <li>Mở ứng dụng Flai</li>
+                    <li>Quay lại đây và nhấn nút bên dưới</li>
+                </ol>
+                <button class="copy-btn" onclick="copyLink()">
+                    🔗 Sao chép link
+                </button>
+            </div>
+        </div>
+        
+        <!-- Debug info (hidden) -->
+        <div class="token-box" style="margin-top: 20px;">
+            <div class="token-label">Share Token</div>
+            <div class="token-value" id="shareToken">---</div>
+        </div>
+    </div>
+
+    <script>
+        // Lấy share token từ URL
+        // URL format: /category/{shareToken} hoặc ?token={shareToken}
+        function getShareToken() {
+            const pathParts = window.location.pathname.split('/');
+            // Tìm phần sau /category/
+            const categoryIndex = pathParts.indexOf('category');
+            if (categoryIndex !== -1 && pathParts[categoryIndex + 1]) {
+                return pathParts[categoryIndex + 1];
+            }
+            
+            // Fallback: check query params
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('token') || '';
+        }
+        
+        const shareToken = getShareToken();
+        const deepLink = `flai://category/${shareToken}`;
+        
+        // Hiển thị token
+        document.getElementById('shareToken').textContent = shareToken || 'Không tìm thấy token';
+        
+        // Update meta tag cho Android
+        document.querySelector('meta[property="al:android:url"]').content = deepLink;
+        
+        // Detect mobile
+        function isMobile() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+        
+        // Mở app
+        function openApp() {
+            if (!shareToken) {
+                alert('Không tìm thấy mã chia sẻ!');
+                return;
+            }
+            
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('mainActions').style.display = 'none';
+            
+            const start = Date.now();
+            
+            // Thử mở deep link
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = deepLink;
+            document.body.appendChild(iframe);
+            
+            setTimeout(() => {
+                window.location.href = deepLink;
+            }, 100);
+            
+            // Fallback sau 2.5 giây
+            setTimeout(() => {
+                if (document.visibilityState === 'visible') {
+                    document.getElementById('loading').classList.remove('show');
+                    document.getElementById('mainActions').style.display = 'block';
+                    document.getElementById('fallback').classList.add('show');
+                }
+            }, 2500);
+        }
+        
+        // Copy link
+        function copyLink() {
+            const fullLink = window.location.href;
+            navigator.clipboard.writeText(fullLink).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerHTML = '✅ Đã sao chép!';
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.innerHTML = '🔗 Sao chép link';
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(() => {
+                alert('Link: ' + fullLink);
+            });
+        }
+        
+        // Auto-open trên mobile
+        if (isMobile() && shareToken) {
+            setTimeout(() => {
+                openApp();
+            }, 500);
+        } else {
+            document.getElementById('fallback').classList.add('show');
+        }
+    </script>
+</body>
+</html>
